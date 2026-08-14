@@ -13,6 +13,9 @@ def main():
     if port:
         server.mcp.settings.host = "0.0.0.0"
         server.mcp.settings.port = int(port)
+        server.mcp.settings.transport_security.enable_dns_rebinding_protection = False
+        server.mcp.settings.transport_security.allowed_hosts = ["*"]
+        server.mcp.settings.transport_security.allowed_origins = ["*"]
         server.mcp.run(transport="streamable-http")
     else:
         server.mcp.run()
